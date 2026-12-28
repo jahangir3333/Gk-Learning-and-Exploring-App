@@ -1,0 +1,6 @@
+ul{
+    padding: 10px;
+    margin: 0px;
+    grid-template-columns: auto auto;
+    gap:10px;
+}

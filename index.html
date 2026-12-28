@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Gk learning application"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<title>Gk Explore</title>
+<script src="https://kit.fontawesome.com/1272ecda17.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header fw-bold text-danger text-center p-4 bg-light">GK LEARNING AND EXPLORING APP</div>
+<form class="d-block form mx-auto d-flex w-75 gap-1 m-2">
+    <input class="form-control w-100" type="search" placeholder="Search Gk things here..." name="search_gk" id="searched-data">
+    <button class="btn btn-success" onclick="searchGk(event)">Search</button>
+</form>
+
+<div class="app-services bg-dark mx-auto rounded text-white w-75">
+    <ul class="list-group-numbered fw-bold d-grid">
+        <li>Store Gk Keywords </li><a href="./Frontend/storekeywords.html" class="btn btn-danger">Go Ahead</a href="storekkeywords.html">
+        <li>Learn Gk</li> <a href="./Frontend/goandlearn.html" class="btn btn-success">Go and Learn</a>
+        <li>Gk Topics</li> <button class="btn btn-primary">Find Topics</button>
+        <li>Gk Chapters</li> <button class="btn btn-warning">See chapters</button>
+        <li>Search Topics</li> <button class="btn btn-outline-light">Search It...</button>
+    </ul>
+</div>
+<div class="search-results-box w-75 mx-auto">
+    <h3>Search Results...</h3>
+    <div class="search-results">
+        <table class="table  rounded table-striped table-light">
+            <thead>
+                <tr class="table-dark">
+                    <th>Sr. No</th>
+                    <th>Keyword</th>
+                    <th>Chapter</th>
+                    <th>Topic</th>
+                    <th>Sub topic</th>
+                    <th>Sub topic points</th>
+                    <th>Hindi Translations</th>
+
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script>
+    async function searchGk(event) {
+            event.preventDefault();
+            let searched_data=document.getElementById('searched-data').value;
+            let response = await fetch('http://localhost:8000/get-gk')
+            let res = await response.json()
+            console.log(res.data)
+            let result = res.data;
+            result.map((item , key)=> {
+                let keyword=item.keyword;
+                if(keyword.toLowerCase().includes(searched_data.toLowerCase())){
+
+                let tr=document.createElement('tr');
+                let td0=document.createElement('td');
+                td0.innerText=key+1;
+                let td1=document.createElement('td');
+                td1.innerText=item.keyword;
+                let td2=document.createElement('td');
+                td2.innerText=item.chapter;
+                let td3=document.createElement('td');
+                td3.innerText=item.topic;
+                let td4=document.createElement('td');
+                td4.innerText=item.sub_topic;
+                let td5=document.createElement('td');
+                td5.innerText=item.sub_topic_points;
+                let td6=document.createElement('td');
+                td6.innerText=item.gk_hindi_translation;
+                tr.appendChild(td0)
+                tr.appendChild(td1);
+                tr.appendChild(td2);
+                tr.appendChild(td3);
+                tr.appendChild(td4);
+                tr.appendChild(td5);
+                tr.appendChild(td5);
+                tr.appendChild(td6);
+
+                document.getElementsByTagName('tbody')[0].appendChild(tr);
+
+            }
+            
+        }
+        
+            )
+        }
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="Description" content="Gk learning application" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <title>Store Keywords</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+
+<body>
+    <a class="" href="" onclick="event.preventDefault();window.history.back()">Go Back</a>
+    &nbsp;
+    <a href="../index.html" class="">Go to Home</a>
+    <div class="bg-light p-3 text-center my-3 gk-keywords-results-box w-75 mx-auto">
+    
+        <h1>STORE GK KEYWORDS</h1>
+        <button class="btn btn-danger position-absolute" style="top:40px;right:5px" onclick="deleteKeywords(event)">Delete all Keywords</button>
+
+
+        <form class="d-flex gap-1">
+            <input placeholder="Enter keyword to remember and learn later.." class="form-control w-75" type="text"
+                name="stored_keyword" id="searched_keyword">
+            <button class="btn btn-success" onclick="openDetails(event)">More Details</button>
+        </form>
+        <h2 class="mt-5">Enter something about that Keyword:</h2>
+        <div class="store-keyword-data d-none gap-3" style="grid-template-columns: auto auto;">
+            <form action="" class="store-keyword-form text-start store-gk-data">
+                <label for="">Your Searched Keyword:</label>
+                <input type="text" class="form-control" id="stored_keyword">
+                <label for="">Enter Chapter Name:</label>
+                <input type="text" class="form-control" id='chapter'>
+                <label for="">Enter Topic Name: </label>
+                <input type="text" class="form-control" id='topic'>
+                <label for="">Enter Sub Topic Name: </label>
+                <input type="text" class="form-control" id='sub_topic'>
+                <label for="">Enter current topic Points to Understand GK: </label>
+                <textarea name="sub_topic_points" id="sub_topic_points" rows="5" class="form-control"
+                    id="sub_topic_points"></textarea>
+                <label for="">Hindi keywords:</label>
+                <textarea type="text" rows="4" class="form-control" name="hindi_keywords" id="gk_hindi_keywords"></textarea>
+                <label for="">Do you have some useful links?</label>
+                <textarea type="text" rows="4" class="form-control" name="hindi_keywords" id="some_useful_links" placeholder="Enter some useful links.."></textarea>
+                <button type="submit" class="btn btn-danger my-2" onclick="saveToDatabase(event)">Save to
+                    Database</button>
+            </form>
+            <div class=" mt-3">
+                <h4 class="text-info">Already Stored Keywords</h4>
+                <ul class="already-stored-keywords m-0 list-group-numbered text-start">
+                    <li>Indus Valley Civilization</li>
+                    <li>Vedic Period</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="../gklearn.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>

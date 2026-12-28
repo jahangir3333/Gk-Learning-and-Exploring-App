@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="Description" content="Enter your description here" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <title>Go and learn</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+   
+</head>
+
+<body>
+    <a class="" href="" onclick="event.preventDefault();window.history.back()">Go Back</a>
+    &nbsp;
+    <a href="../index.html" class="">Go to Home</a>
+    <div class="bg-light p-3 text-center my-3 gk-keywords-results-box mx-auto" style="width:90%;">
+
+        <h1>Go and Learn</h1>
+        <table class="table  rounded table-striped table-light" style="table-layout:fixed;width:150%">
+            <thead>
+                <tr class="table-dark position-sticky top-0">
+                    <th>Sr. No</th>
+                    <th>Keyword</th>
+                    <th>Chapter</th>
+                    <th>Topic</th>
+                    <th>Sub topic</th>
+                    <th>Sub topic points</th>
+                    <th>Hindi Translations</th>
+                    <th>Some Links</th>
+                    <th>Update Record</th>
+                    <th>Delete Record</th>
+
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center update-box d-none position-absolute bg-transparent p-3 border rounded"
+        style="left:30%;top:5%;width:50%;backdrop-filter: blur(22px);">
+        <span class="position-absolute fw-bold" style="right:20px;cursor: pointer;" onclick="closeUpdateBox()">X</span>
+        <h1>UPDATE RECORD</h1>
+        <div class="store-keyword-data gap-3" style="grid-template-columns: auto auto;">
+            <form action="" class="store-keyword-form text-start store-gk-data">
+                <label for="">Your Searched Keyword:</label>
+                <input type="text" class="form-control" id="stored_keyword">
+                <label for="">Enter Chapter Name:</label>
+                <input type="text" class="form-control" id='chapter'>
+                <label for="">Enter Topic Name: </label>
+                <input type="text" class="form-control" id='topic'>
+                <label for="">Enter Sub Topic Name: </label>
+                <input type="text" class="form-control" id='sub_topic'>
+                <label for="">Enter current topic Points to Understand GK: </label>
+                <textarea name="sub_topic_points" id="sub_topic_points" rows="5" class="form-control"
+                    id="sub_topic_points"></textarea>
+                <label for="">Hindi keywords:</label>
+                <textarea type="text" rows="4" class="form-control" name="hindi_keywords"
+                    id="gk_hindi_keywords"></textarea>
+                <label for="">Some Useful Links: </label>
+                <textarea type="text" rows="4" class="form-control" name="hindi_keywords"
+                    id="some_useful_links"></textarea>
+                <button class="btn btn-danger my-2" id="update-button" onclick="updateRecords(event)">Save to
+                    Database</button>
+            </form>
+
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            showLearningContent(event);
+        })
+
+        async function showLearningContent(event) {
+            event.preventDefault();
+            let response = await fetch('http://localhost:8000/get-gk')
+            let res = await response.json()
+            console.log(res.data)
+            let result = res.data;
+            result.map((item, key) => {
+                let tr = document.createElement('tr');
+                let td0 = document.createElement('td');
+                td0.innerText = key + 1;
+                let td1 = document.createElement('td');
+                td1.innerText = item.keyword;
+                let td2 = document.createElement('td');
+                td2.innerText = item.chapter;
+                let td3 = document.createElement('td');
+                td3.innerText = item.topic;
+                let td4 = document.createElement('td');
+                td4.setAttribute('style','width:100%');
+                td4.innerText = item.sub_topic;
+                let td5 = document.createElement('td');
+                td5.innerText = item.sub_topic_points;
+                let td6 = document.createElement('td');
+                td6.innerText = item.gk_hindi_translation;
+                let td9 = document.createElement('td');
+                td9.setAttribute('style','width:1%;overflow:hidden;');
+                if (item.some_useful_links) {
+                    item.some_useful_links.split(/[\n\s,]+/).forEach(links => {
+                        let a = document.createElement('a');
+                        let trimmedlinks=links.trim();
+                        a.href = trimmedlinks;
+                        a.target = '_blank';
+                        if (trimmedlinks) a.innerHTML = trimmedlinks+"<br><br>";
+                        else a.innerText = ''
+                        td9.appendChild(a)
+                    });
+                }
+                let td7 = document.createElement('td');
+                let updatebtn = document.createElement('button');
+                updatebtn.setAttribute('class', 'btn btn-dark m-2');
+                updatebtn.innerText = 'Update'
+                td7.appendChild(updatebtn)
+
+                let td8 = document.createElement('td');
+                let deletebtn = document.createElement('button');
+                deletebtn.setAttribute('class', 'btn btn-danger m-2')
+                deletebtn.innerText = 'Delete Record'
+                td8.appendChild(deletebtn)
+                tr.appendChild(td0)
+                tr.appendChild(td1);
+                tr.appendChild(td2);
+                tr.appendChild(td3);
+                tr.appendChild(td4);
+                tr.appendChild(td5);
+                tr.appendChild(td6);
+                tr.appendChild(td9);
+                tr.appendChild(td7);
+                tr.appendChild(td8);
+                document.getElementsByTagName('tbody')[0].appendChild(tr);
+                td7.addEventListener('click', (event) => openUpdateBox(event, item.id))
+                td8.addEventListener('click', (event) => deleteRecord(event, item.id))
+            }
+            )
+        }
+
+
+        async function openUpdateBox(event, rid) {
+            event.preventDefault();
+            document.getElementsByClassName('update-box')[0].classList.remove('d-none');
+            let response = await fetch('http://localhost:8000/get-gk-by-id', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ rid: rid })
+            })
+            let res = await response.json()
+            console.log(res.data)
+            let result = res.data[0];
+            let keyword = document.getElementById('stored_keyword');
+            keyword.value = result.keyword;
+            let chapter = document.getElementById('chapter');
+            chapter.value = result.chapter;
+            let topic = document.getElementById('topic')
+            topic.value = result.topic;
+            let sub_topic = document.getElementById('sub_topic')
+            sub_topic.value = result.sub_topic;
+            let sub_topic_points = document.getElementById('sub_topic_points')
+            sub_topic_points.value = result.sub_topic_points;
+            let gk_hindi_translation = document.getElementById('gk_hindi_keywords')
+            gk_hindi_translation.value = result.gk_hindi_translation;
+            let some_useful_links = document.getElementById('some_useful_links')
+            some_useful_links.value = result.some_useful_links;
+            sessionStorage.setItem('update_data', JSON.stringify({ rid }))
+        }
+
+        async function updateRecords(event) {
+            event.preventDefault();
+            let confirmation = confirm('Do you want to Update this Record?');
+            if (confirmation) {
+                let rid = JSON.parse(sessionStorage.getItem('update_data')).rid;
+                let keyword = document.getElementById('stored_keyword').value;
+                let chapter = document.getElementById('chapter').value;
+                let topic = document.getElementById('topic').value;
+                let sub_topic = document.getElementById('sub_topic').value;
+                let sub_topic_points = document.getElementById('sub_topic_points').value;
+                let gk_hindi_translation = document.getElementById('gk_hindi_keywords').value;
+                let some_useful_links = document.getElementById('some_useful_links').value;
+
+                let response2 = await fetch('http://localhost:8000/update-records', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ keyword: keyword, chapter: chapter, topic: topic, sub_topic: sub_topic, sub_topic_points: sub_topic_points, gk_hindi_keywords: gk_hindi_translation, some_useful_links: some_useful_links, rid: rid })
+                })
+                let res2 = await response2.json()
+                if (res2.status === 'ok') {
+                    Toastify({
+                        text: res2.message,
+                        duration: 3000,
+                        destination: "https://github.com/apvarun/toastify-js",
+                        newWindow: true,
+                        close: true,
+                        gravity: "top", // `top` or `bottom`
+                        position: "right", // `left`, `center` or `right`
+                        stopOnFocus: true, // Prevents dismissing of toast on hover
+                        style: {
+                            backgroundColor: "#d63e10",
+                        },
+                        onClick: function () { } // Callback after click
+                    }).showToast();
+                }
+            }
+        }
+
+        async function deleteRecord(event, rid) {
+            let confirmation = confirm("Do you want to delete this Record?");
+            if (confirmation) {
+                let response = await fetch('http://localhost:8000/delete-record', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ rid: rid })
+                })
+
+                let res = await response.json()
+                if (res.status === 'ok') {
+                    Toastify({
+                        text: res.message,
+                        duration: 3000,
+                        destination: "https://github.com/apvarun/toastify-js",
+                        newWindow: true,
+                        close: true,
+                        gravity: "top", // `top` or `bottom`
+                        position: "right", // `left`, `center` or `right`
+                        stopOnFocus: true, // Prevents dismissing of toast on hover
+                        style: {
+                            backgroundColor: "#d63e10",
+                        },
+                        onClick: function () { } // Callback after click
+                    }).showToast();
+
+                }
+            }
+        }
+
+
+        function closeUpdateBox() {
+            document.getElementsByClassName('update-box')[0].classList.remove('d-block');
+            document.getElementsByClassName('update-box')[0].classList.add('d-none');
+
+        }
+
+    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>

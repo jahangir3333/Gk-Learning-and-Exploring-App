@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="../style.css">
+<title>Keywords Data</title>
+</head>
+<body>
+    <a class="" href="" onclick="event.preventDefault();window.history.back()">Go Back</a>
+    &nbsp;
+    <a href="../index.html" class="">Go to Home</a>
+    <div class="bg-light p-3 text-center my-3 gk-keywords-results-box w-75 mx-auto">
+        <h1>GK KEYWORDS</h1>
+        <h3>Keyword: <h3><span class="keyword"></span></h3>
+        <h3>Chapter: <span class="chapter"></span></h3>
+        <h3>Topic: <span class="topic"></span></h3>
+        <h3>Sub Topic: <span class="sub_topic"></span></h3>
+        <h3>Sub Topic Points: <span class="sub_topic_points"></span></h3>
+        <h3>Hindi keywords: <span class="gk_hindi_translation"></span></h3>
+
+    </div>
+
+    <script>
+        document.getElementsByClassName('keyword')[0].innerText=JSON.parse(sessionStorage.getItem('gk_data')).keyword;
+        document.getElementsByClassName('chapter')[0].innerText=JSON.parse(sessionStorage.getItem('gk_data')).chapter;
+        document.getElementsByClassName('topic')[0].innerText=JSON.parse(sessionStorage.getItem('gk_data')).topic;
+        document.getElementsByClassName('sub_topic')[0].innerText=JSON.parse(sessionStorage.getItem('gk_data')).sub_topic;
+        document.getElementsByClassName('sub_topic_points')[0].innerText=JSON.parse(sessionStorage.getItem('gk_data')).sub_topic_points;
+        document.getElementsByClassName('gk_hindi_translation')[0].innerText=JSON.parse(sessionStorage.getItem('gk_data')).gk_hindi_translation;
+
+
+    </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>
